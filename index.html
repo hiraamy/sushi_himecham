@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf6e9">
+  <meta name="description" content="姫ちゃむと一緒にお寿司屋さん。お客さんの注文に合わせてネタを選んで、姫ちゃむの謎の力で、シャリとネタがお寿司になるよ。">
+  <link rel="icon" type="image/jpeg" href="art/himechamu-original.jpg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portrait.css">
+  <link rel="preload" as="image" href="art/shop.webp">
+  <link rel="preload" as="image" href="art/himechamu-original.jpg">
+  <title>姫ちゃむ寿司</title>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <div class="brand-stamp" aria-hidden="true"><span>鮨</span></div>
+        <div class="brand-type"><h1>姫ちゃむ寿司</h1><span lang="en">HIMECHAMU SUSHI</span></div>
+      </div>
+      <div class="utilities">
+        <span class="open-sign" id="open-sign"><i></i><span>営業中</span></span>
+        <div class="utility-divider" aria-hidden="true"></div>
+        <button class="icon-button" id="sound-button" type="button" aria-label="効果音をオンにする" aria-pressed="false" title="効果音をオンにする"><canvas data-icon="muted" aria-hidden="true"></canvas></button>
+        <button class="icon-button" id="help-button" type="button" aria-label="あそびかた" title="あそびかた"><canvas data-icon="help" aria-hidden="true"></canvas></button>
+      </div>
+    </div>
+  </header>
+  <main class="game">
+    <section class="scene" id="scene" aria-label="姫ちゃむのお寿司屋さん">
+      <img class="scene-background" src="art/shop.webp" alt="" fetchpriority="high">
+      <div class="hud">
+        <div class="hud-card"><canvas data-icon="guests" aria-hidden="true"></canvas><span class="hud-label">お客さま</span><span class="hud-number" id="guest-count">1</span><span class="hud-total" id="guest-total">/ 7</span></div>
+        <div class="hud-card money-card"><canvas data-icon="coin" aria-hidden="true"></canvas><span class="hud-label">売上</span><span class="hud-number" id="sales">0</span><span class="hud-unit">円</span></div>
+      </div>
+      <div class="chef-position still-hime">
+        <img src="art/himechamu-original.jpg" alt="ピンクのリボンと水色のフリルのお洋服で、カウンターにちょこんと座る姫ちゃむ" fetchpriority="high">
+      </div>
+      <div class="work-board" aria-hidden="true"><i></i><b></b></div>
+      <div class="meal-station" id="meal-station" hidden>
+        <div class="meal-plate" id="meal-plate" aria-hidden="true"><div class="meal-bites" id="meal-bites"></div></div>
+        <span class="meal-count" id="meal-count">まかない 0貫</span>
+      </div>
+      <div class="board-nigiri" id="board-nigiri" aria-hidden="true">
+        <img class="whole-sushi" alt="">
+        <div class="split-sushi"><canvas class="finished-rice" width="148" height="78"></canvas><img class="finished-topping" alt=""></div>
+        <span class="renga-portrait renga-courier"><img src="art/renga-original.jpg" alt=""></span>
+      </div>
+      <div class="magic-space" id="magic-space" aria-hidden="true">
+        <i class="magic-glow"></i>
+        <canvas class="loose-rice" id="rice" width="148" height="78"></canvas>
+        <img class="loose-topping" id="loose-topping" alt="">
+        <i class="magic-spark spark-one"></i><i class="magic-spark spark-two"></i><i class="magic-spark spark-three"></i>
+      </div>
+      <div class="guest-position" id="guest-position"><img id="guest-image" class="guest" src="art/cat.webp" alt="三毛ねこさん"></div>
+      <div class="order-bubble" id="order-bubble">
+        <div class="order-heading"><span class="order-tag" id="order-tag">ご注文</span><span class="guest-name" id="guest-name">三毛ねこさん</span></div>
+        <p class="order-message" id="order-message">サーモンをひとつ！</p>
+        <div class="ticket-items" id="ticket-items" aria-label="ご注文の内訳"></div>
+      </div>
+      <div class="fly-nigiri" id="fly-nigiri" aria-hidden="true">
+        <img class="whole-sushi" alt="">
+        <div class="split-sushi"><canvas class="finished-rice" width="148" height="78"></canvas><img class="finished-topping" alt=""></div>
+        <span class="renga-portrait renga-courier"><img src="art/renga-original.jpg" alt=""></span>
+      </div>
+      <div class="grade-stamp" id="grade-stamp" aria-hidden="true" hidden></div>
+      <div class="sale-float" id="sale-float" aria-hidden="true"></div>
+    </section>
+    <section class="menu-panel" aria-labelledby="menu-heading">
+      <div class="menu-heading">
+        <h2 id="menu-heading"><canvas data-icon="dish" aria-hidden="true"></canvas>お品書き</h2>
+        <span class="menu-guide">ネタを選んでね</span>
+      </div>
+      <div class="ingredients" id="ingredients" role="group" aria-label="握るネタを選ぶ"></div>
+      <div class="action-bar">
+        <div class="chef-talk">
+          <div class="chef-avatar"><img src="art/himechamu-original.jpg" alt=""></div>
+          <div class="chef-copy"><span class="chef-name">姫ちゃむ</span><p id="chef-line">どれを握ろうかな？</p></div>
+        </div>
+        <button id="make-button" class="make-button" type="button" aria-disabled="true"><canvas data-icon="nigiri" aria-hidden="true"></canvas><span id="make-label">謎の力で握る</span></button>
+      </div>
+      <div class="helper-shift" id="helper-shift" hidden>
+        <span class="renga-portrait shift-portrait"><img src="art/renga-original.jpg" alt=""></span>
+        <div class="helper-name"><span>本日のおてつだい</span><strong>れんがさん</strong></div>
+        <button class="helper-button" id="helper-button" type="button">一貫おねがい</button>
+      </div>
+    </section>
+    <div class="end-ornament" aria-hidden="true"><i></i><canvas data-icon="fish"></canvas><i></i></div>
+  </main>
+  <dialog id="help-dialog" class="game-dialog" aria-labelledby="help-heading">
+    <button id="help-close" class="icon-button dialog-close" type="button" aria-label="閉じる"><canvas data-icon="close" aria-hidden="true"></canvas></button>
+    <div class="dialog-stamp" aria-hidden="true">鮨</div><h2 id="help-heading">あそびかた</h2>
+    <ol class="howto">
+      <li><span class="step-icon"><canvas data-icon="order" aria-hidden="true"></canvas></span><div><strong>ご注文を見よう</strong><p>常連さんの「？」は言葉をヒントに、順番に握ろう。おかわりは、その子がさっき食べた三貫を思い出してね。間違えた一貫はまかない皿へ。</p></div></li>
+      <li><span class="step-icon"><canvas data-icon="dish" aria-hidden="true"></canvas></span><div><strong>ネタを選ぼう</strong><p>ネタを選ぶと、姫ちゃむの謎の力でシャリの上を行ったり来たり。</p></div></li>
+      <li><span class="step-icon"><canvas data-icon="nigiri" aria-hidden="true"></canvas></span><div><strong>謎の力で握ろう</strong><p>シャリの真上で「ここで握る！」をタップ。「特上」の印がついた一貫は、ぴったり重ねてね。ほかの一貫は少しずれても大丈夫。</p></div></li>
+    </ol>
+    <button class="solid-button" id="help-done" type="button">お店にもどる</button>
+  </dialog>
+  <dialog id="results-dialog" class="game-dialog results-dialog" aria-labelledby="result-heading">
+    <div class="result-art"><div class="still-hime"><img src="art/himechamu-original.jpg" alt="姫ちゃむ"></div><span aria-hidden="true">御礼</span></div>
+    <p class="result-day" id="result-day">一日目の営業</p><h2 id="result-heading">本日の営業おしまい！</h2>
+    <p class="result-message" id="result-message">「へい、毎度ありっ♪」</p>
+    <div class="result-figures"><div><span>お客さま</span><strong id="result-guests"></strong></div><div><span>お届けしたお寿司</span><strong id="result-pieces"></strong></div></div>
+    <p class="result-specials">お届けした特上 <strong id="result-specials">0 貫</strong></p>
+    <div class="result-sales"><span><canvas data-icon="coin" aria-hidden="true"></canvas>本日の売上</span><strong id="result-cash"></strong></div>
+    <div class="closing-meal" id="closing-meal">
+      <div class="closing-meal-count"><span id="result-meal-label">本日のまかない</span><strong id="result-meal-count">0 貫</strong></div>
+      <div class="gift-reaction" id="gift-reaction" hidden>
+        <div class="renga-portrait"><img src="art/renga-original.jpg" alt="白いヘッドドレスとピンクのリボンのれんがさんぬい"></div>
+        <div class="renga-speech">
+          <div class="renga-name"><strong>れんがさん</strong><span id="gift-number"></span></div>
+          <p id="renga-line"></p>
+        </div>
+      </div>
+    </div>
+    <button class="solid-button" id="again-button" type="button"><canvas data-icon="again" aria-hidden="true"></canvas><span id="again-label">もう一度あそぶ</span></button>
+  </dialog>
+  <p class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></p>
+  <script src="game.mjs" type="module"></script>
+</body>
+</html>
